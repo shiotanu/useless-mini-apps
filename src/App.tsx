@@ -17,7 +17,6 @@ type MiniApp = {
   id: MiniAppId;
   title: string;
   summary: string;
-  color: string;
 };
 
 type ExistenceLog = {
@@ -45,61 +44,51 @@ const miniApps: MiniApp[] = [
     id: 'void-button',
     title: '虚無ボタン',
     summary: '押しても世界はほぼ変わりません。',
-    color: 'mint',
   },
   {
     id: 'place-maker',
     title: '架空地名メーカー',
     summary: '行けそうで行けない地名を作ります。',
-    color: 'apricot',
   },
   {
     id: 'title-maker',
     title: '無意味称号メーカー',
     summary: '名乗るほどでもない称号を授けます。',
-    color: 'lilac',
   },
   {
     id: 'tiny-choice',
     title: 'どうでもいい二択',
     summary: '選んだあとも特に人生は進みません。',
-    color: 'sky',
   },
   {
     id: 'nothing-timer',
     title: '何もしないタイマー',
     summary: '時間が過ぎるのを見届けるだけです。',
-    color: 'olive',
   },
   {
     id: 'existence-report',
     title: '今日の存在報告',
     summary: '今日もいた、という事実を保存します。',
-    color: 'rose',
   },
   {
     id: 'no-regret-diary',
     title: '反省しない日記',
     summary: '反省点を探さず、ただ記録します。',
-    color: 'lemon',
   },
   {
     id: 'cold-calendar',
     title: '予定を応援しないカレンダー',
     summary: '予定に対して距離感のある一言を返します。',
-    color: 'teal',
   },
   {
     id: 'oracle-gacha',
     title: '謎のお告げガチャ',
     summary: 'ありがたいのか怪しいのか不明です。',
-    color: 'indigo',
   },
   {
     id: 'concept-converter',
     title: '概念変換機',
     summary: '概念を別のどうでもいい姿に変換します。',
-    color: 'coral',
   },
 ];
 
@@ -257,7 +246,7 @@ function Home() {
 
       <div className="app-grid" aria-label="ミニアプリ一覧">
         {miniApps.map((app, index) => (
-          <Link className={`app-card tone-${app.color}`} to={`/apps/${app.id}`} key={app.id}>
+          <Link className="app-card" to={`/apps/${app.id}`} key={app.id}>
             <span className="app-number">{String(index + 1).padStart(2, '0')}</span>
             <h2>{app.title}</h2>
             <p>{app.summary}</p>
@@ -283,7 +272,7 @@ function MiniAppPage() {
       <button className="ghost-button" type="button" onClick={() => navigate('/')}>
         ホームへ戻る
       </button>
-      <div className={`tool-heading tone-${app.color}`}>
+      <div className="tool-heading">
         <p className="eyebrow">mini app</p>
         <h1>{app.title}</h1>
         <p>{app.summary}</p>

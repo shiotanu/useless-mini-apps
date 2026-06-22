@@ -1,6 +1,9 @@
 :root {
-  color: #26231f;
-  background: #f7f2e9;
+  --ink: #26231f;
+  --paper: #fffaf1;
+  --base: #eee5d4;
+  color: var(--ink);
+  background: var(--base);
   font-family:
     Inter, "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", Meiryo, system-ui, -apple-system, sans-serif;
   font-synthesis: none;
@@ -17,10 +20,9 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.88) 0 2px, transparent 3px),
-    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.72) 0 1px, transparent 2px),
-    linear-gradient(135deg, #f6efe3 0%, #edf4ed 44%, #f3edf5 100%);
-  background-size: 42px 42px, 56px 56px, auto;
+    radial-gradient(circle at 16% 18%, rgba(255, 250, 241, 0.8) 0 2px, transparent 3px),
+    linear-gradient(135deg, var(--base) 0%, var(--paper) 100%);
+  background-size: 44px 44px, auto;
 }
 
 button,
@@ -49,9 +51,9 @@ a {
   top: 0;
   z-index: 20;
   padding: 16px clamp(18px, 4vw, 48px);
-  background: rgba(247, 242, 233, 0.84);
+  background: rgba(238, 229, 212, 0.86);
   backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(38, 35, 31, 0.08);
+  border-bottom: 1px solid rgba(38, 35, 31, 0.1);
 }
 
 .brand {
@@ -67,7 +69,7 @@ a {
   place-items: center;
   border: 2px solid #26231f;
   border-radius: 8px;
-  background: #fefbf4;
+  background: var(--paper);
   box-shadow: 5px 5px 0 rgba(38, 35, 31, 0.14);
   font-weight: 900;
 }
@@ -83,7 +85,7 @@ a {
 
 .brand small {
   margin-top: 2px;
-  color: #686058;
+  color: rgba(38, 35, 31, 0.66);
   font-size: 0.78rem;
 }
 
@@ -104,7 +106,7 @@ main {
 
 .eyebrow {
   margin: 0 0 10px;
-  color: #7d6158;
+  color: rgba(38, 35, 31, 0.62);
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0;
@@ -127,7 +129,7 @@ main {
 .tool-heading p:not(.eyebrow) {
   max-width: 680px;
   margin: 18px 0 0;
-  color: #5f5850;
+  color: rgba(38, 35, 31, 0.72);
   font-size: clamp(1rem, 2vw, 1.12rem);
   line-height: 1.8;
 }
@@ -148,7 +150,7 @@ main {
   padding: 24px;
   border: 1px solid rgba(38, 35, 31, 0.12);
   border-radius: 8px;
-  background: var(--tone);
+  background: var(--paper);
   box-shadow: 0 18px 42px rgba(54, 49, 43, 0.1);
   transition:
     transform 160ms ease,
@@ -170,7 +172,7 @@ main {
 .app-card:hover,
 .app-card:focus-visible {
   transform: translateY(-4px);
-  border-color: rgba(38, 35, 31, 0.28);
+  border-color: rgba(38, 35, 31, 0.34);
   box-shadow: 0 22px 46px rgba(54, 49, 43, 0.16);
 }
 
@@ -178,8 +180,8 @@ main {
   width: max-content;
   padding: 5px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.58);
-  color: #4d4842;
+  background: rgba(38, 35, 31, 0.08);
+  color: rgba(38, 35, 31, 0.68);
   font-size: 0.78rem;
   font-weight: 800;
 }
@@ -193,7 +195,7 @@ main {
 
 .app-card p {
   margin: 0;
-  color: #5f5850;
+  color: rgba(38, 35, 31, 0.72);
   line-height: 1.65;
 }
 
@@ -203,49 +205,9 @@ main {
   padding: 8px 12px;
   border: 1px solid rgba(38, 35, 31, 0.18);
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(38, 35, 31, 0.06);
   font-size: 0.88rem;
   font-weight: 800;
-}
-
-.tone-mint {
-  --tone: #dff2e4;
-}
-
-.tone-apricot {
-  --tone: #ffe4c6;
-}
-
-.tone-lilac {
-  --tone: #eadff6;
-}
-
-.tone-sky {
-  --tone: #dcecf7;
-}
-
-.tone-olive {
-  --tone: #e6ecd4;
-}
-
-.tone-rose {
-  --tone: #f8dde1;
-}
-
-.tone-lemon {
-  --tone: #f8efbd;
-}
-
-.tone-teal {
-  --tone: #d7eeea;
-}
-
-.tone-indigo {
-  --tone: #dde1f5;
-}
-
-.tone-coral {
-  --tone: #f8d8c8;
 }
 
 .tool-page {
@@ -257,7 +219,7 @@ main {
   padding: clamp(26px, 5vw, 42px);
   border: 1px solid rgba(38, 35, 31, 0.12);
   border-radius: 8px;
-  background: var(--tone);
+  background: var(--paper);
   box-shadow: 0 18px 42px rgba(54, 49, 43, 0.1);
 }
 
@@ -269,7 +231,7 @@ main {
   padding: clamp(22px, 5vw, 42px);
   border: 1px solid rgba(38, 35, 31, 0.1);
   border-radius: 8px;
-  background: rgba(255, 253, 248, 0.82);
+  background: rgba(255, 250, 241, 0.86);
   box-shadow: 0 18px 42px rgba(54, 49, 43, 0.08);
 }
 
@@ -291,7 +253,7 @@ main {
 label {
   display: grid;
   gap: 8px;
-  color: #4b4641;
+  color: rgba(38, 35, 31, 0.82);
   font-weight: 800;
 }
 
@@ -302,8 +264,8 @@ textarea {
   min-height: 48px;
   border: 1px solid rgba(38, 35, 31, 0.16);
   border-radius: 8px;
-  background: #fffdf8;
-  color: #26231f;
+  background: var(--paper);
+  color: var(--ink);
   outline: none;
   padding: 12px 14px;
   transition:
@@ -320,8 +282,8 @@ textarea {
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: rgba(67, 92, 116, 0.54);
-  box-shadow: 0 0 0 4px rgba(67, 92, 116, 0.12);
+  border-color: rgba(38, 35, 31, 0.46);
+  box-shadow: 0 0 0 4px rgba(38, 35, 31, 0.1);
 }
 
 .primary-button,
@@ -343,8 +305,8 @@ textarea:focus {
   width: max-content;
   max-width: 100%;
   padding: 0 20px;
-  background: #26231f;
-  color: #fffdf8;
+  background: var(--ink);
+  color: var(--paper);
   box-shadow: 5px 5px 0 rgba(38, 35, 31, 0.13);
 }
 
@@ -358,8 +320,8 @@ textarea:focus {
   width: max-content;
   max-width: 100%;
   padding: 0 16px;
-  background: rgba(255, 253, 248, 0.72);
-  color: #3f3a35;
+  background: rgba(255, 250, 241, 0.72);
+  color: var(--ink);
 }
 
 .ghost-button.inline {
@@ -376,8 +338,8 @@ textarea:focus {
 .choice-button {
   min-height: 104px;
   padding: 16px;
-  background: #fffdf8;
-  color: #26231f;
+  background: var(--paper);
+  color: var(--ink);
   font-size: clamp(1rem, 2.5vw, 1.25rem);
 }
 
@@ -395,11 +357,11 @@ textarea:focus {
   padding: clamp(18px, 4vw, 28px);
   border: 1px dashed rgba(38, 35, 31, 0.22);
   border-radius: 8px;
-  background: #fbf7ee;
+  background: rgba(238, 229, 212, 0.52);
 }
 
 .result-box span {
-  color: #766b60;
+  color: rgba(38, 35, 31, 0.62);
   font-size: 0.82rem;
   font-weight: 900;
 }
@@ -417,8 +379,8 @@ textarea:focus {
   place-items: center;
   border: 2px solid rgba(38, 35, 31, 0.16);
   border-radius: 50%;
-  background: #fffdf8;
-  color: #26231f;
+  background: var(--paper);
+  color: var(--ink);
   font-size: clamp(3rem, 14vw, 5.5rem);
   font-weight: 900;
 }
@@ -437,8 +399,8 @@ textarea:focus {
   padding: 14px 16px;
   border: 1px solid rgba(38, 35, 31, 0.1);
   border-radius: 8px;
-  background: rgba(255, 253, 248, 0.72);
-  color: #5f5850;
+  background: rgba(255, 250, 241, 0.72);
+  color: rgba(38, 35, 31, 0.72);
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
